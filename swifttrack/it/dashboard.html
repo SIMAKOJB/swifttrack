@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Management - SwiftTrack</title>
+    <link rel="stylesheet" href="../it/it-management.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.css">
+</head>
+<body>
+    <div class="it-container">
+        <nav class="it-navbar">
+            <div class="nav-brand">
+                <i class="fas fa-server"></i>
+                <span>IT Management</span>
+            </div>
+            <div class="nav-actions">
+                <div class="system-time">
+                    <i class="fas fa-clock"></i>
+                    <span id="current-time">00:00:00</span>
+                </div>
+                <div class="nav-alerts">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span class="alert-badge">2</span>
+                </div>
+                <div class="nav-user">
+                    <img src="../assets/images/it-avatar.png" alt="IT Admin" class="user-avatar">
+                    <div class="user-info">
+                        <span class="user-name">Alex Chen</span>
+                        <span class="user-role">IT Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="it-main">
+            <aside class="it-sidebar">
+                <div class="sidebar-menu">
+                    <div class="menu-section">
+                        <h3>DASHBOARD</h3>
+                        <a href="#" class="menu-item active" data-view="overview">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>System Overview</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="monitoring">
+                            <i class="fas fa-desktop"></i>
+                            <span>Live Monitoring</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>INFRASTRUCTURE</h3>
+                        <a href="#" class="menu-item" data-view="servers">
+                            <i class="fas fa-server"></i>
+                            <span>Servers</span>
+                            <span class="menu-badge">8</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="network">
+                            <i class="fas fa-network-wired"></i>
+                            <span>Network</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="database">
+                            <i class="fas fa-database"></i>
+                            <span>Database</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>SECURITY</h3>
+                        <a href="#" class="menu-item" data-view="security">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Security Center</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="logs">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>System Logs</span>
+                            <span class="menu-badge warning">142</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="backup">
+                            <i class="fas fa-hdd"></i>
+                            <span>Backup & Recovery</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>MANAGEMENT</h3>
+                        <a href="#" class="menu-item" data-view="users">
+                            <i class="fas fa-users-cog"></i>
+                            <span>User Management</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="api">
+                            <i class="fas fa-code"></i>
+                            <span>API Management</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="settings">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>System Settings</span>
+                        </a>
+                         </a>
+                        <a href="../logout.php"style="display:flex;padding-left:30px; text-decolation:none; color:black; align-item:center; margin:20px;">
+                            <h2>logout</h2>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-status">
+                    <div class="status-item">
+                        <span class="status-label">System Status</span>
+                        <div class="status-indicator online">
+                            <i class="fas fa-circle"></i>
+                            <span>Operational</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Last Backup</span>
+                        <span class="status-value">2 hours ago</span>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="it-content">
+                <div class="content-header">
+                    <h1 id="page-title">System Overview</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="refresh-data">
+                            <i class="fas fa-sync-alt"></i> Refresh Data
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="view-container">
+                    <div id="overview-view" class="view active">
+                        <div class="alert-banner warning">
+                            <div class="alert-content">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <div>
+                                    <strong>2 Active Alerts</strong>
+                                    <span>Database server experiencing high load • API latency above threshold</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-outline">View Details</button>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card primary">
+                                <div class="stat-icon">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>98.7%</h3>
+                                    <p>System Uptime</p>
+                                    <span class="stat-trend up">+0.2%</span>
+                                </div>
+                            </div>
+                            <div class="stat-card success">
+                                <div class="stat-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>1.2M</h3>
+                                    <p>Database Queries</p>
+                                    <span class="stat-trend up">+15%</span>
+                                </div>
+                            </div>
+                            <div class="stat-card warning">
+                                <div class="stat-icon">
+                                    <i class="fas fa-network-wired"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>245 GB</h3>
+                                    <p>Network Traffic</p>
+                                    <span class="stat-trend up">+8%</span>
+                                </div>
+                            </div>
+                            <div class="stat-card danger">
+                                <div class="stat-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>12</h3>
+                                    <p>Security Events</p>
+                                    <span class="stat-trend down">-3</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="monitoring-grid">
+                            <div class="chart-card">
+                                <div class="card-header">
+                                    <h3>System Performance</h3>
+                                    <div class="chart-controls">
+                                        <select class="time-filter">
+                                            <option>Last 24 Hours</option>
+                                            <option>Last 7 Days</option>
+                                            <option>Last 30 Days</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="performance-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="resources-card">
+                                <div class="card-header">
+                                    <h3>Resource Usage</h3>
+                                </div>
+                                <div class="resources-list">
+                                    <div class="resource-item">
+                                        <div class="resource-info">
+                                            <span class="resource-label">CPU Usage</span>
+                                            <span class="resource-value">68%</span>
+                                        </div>
+                                        <div class="resource-bar">
+                                            <div class="resource-fill" style="width: 68%" data-value="68"></div>
+                                        </div>
+                                    </div>
+                                    <div class="resource-item">
+                                        <div class="resource-info">
+                                            <span class="resource-label">Memory</span>
+                                            <span class="resource-value">82%</span>
+                                        </div>
+                                        <div class="resource-bar">
+                                            <div class="resource-fill warning" style="width: 82%" data-value="82"></div>
+                                        </div>
+                                    </div>
+                                    <div class="resource-item">
+                                        <div class="resource-info">
+                                            <span class="resource-label">Disk I/O</span>
+                                            <span class="resource-value">45%</span>
+                                        </div>
+                                        <div class="resource-bar">
+                                            <div class="resource-fill" style="width: 45%" data-value="45"></div>
+                                        </div>
+                                    </div>
+                                    <div class="resource-item">
+                                        <div class="resource-info">
+                                            <span class="resource-label">Network</span>
+                                            <span class="resource-value">76%</span>
+                                        </div>
+                                        <div class="resource-bar">
+                                            <div class="resource-fill" style="width: 76%" data-value="76"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="systems-grid">
+                            <div class="servers-card">
+                                <div class="card-header">
+                                    <h3>Server Status</h3>
+                                    <span class="card-badge">8 servers</span>
+                                </div>
+                                <div class="servers-list">
+                                    <div class="server-item">
+                                        <div class="server-icon online">
+                                            <i class="fas fa-server"></i>
+                                        </div>
+                                        <div class="server-info">
+                                            <strong>Web Server 01</strong>
+                                            <span>192.168.1.10 • Load: 45%</span>
+                                        </div>
+                                        <div class="server-status online">Online</div>
+                                    </div>
+                                    <div class="server-item">
+                                        <div class="server-icon online">
+                                            <i class="fas fa-server"></i>
+                                        </div>
+                                        <div class="server-info">
+                                            <strong>Database Server</strong>
+                                            <span>192.168.1.20 • Load: 78%</span>
+                                        </div>
+                                        <div class="server-status warning">High Load</div>
+                                    </div>
+                                    <div class="server-item">
+                                        <div class="server-icon online">
+                                            <i class="fas fa-server"></i>
+                                        </div>
+                                        <div class="server-info">
+                                            <strong>API Gateway</strong>
+                                            <span>192.168.1.30 • Load: 32%</span>
+                                        </div>
+                                        <div class="server-status online">Online</div>
+                                    </div>
+                                    <div class="server-item">
+                                        <div class="server-icon offline">
+                                            <i class="fas fa-server"></i>
+                                        </div>
+                                        <div class="server-info">
+                                            <strong>Backup Server</strong>
+                                            <span>192.168.1.40 • Maintenance</span>
+                                        </div>
+                                        <div class="server-status offline">Offline</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alerts-card">
+                                <div class="card-header">
+                                    <h3>Recent Alerts</h3>
+                                    <span class="card-badge danger">3 new</span>
+                                </div>
+                                <div class="alerts-list">
+                                    <div class="alert-item critical">
+                                        <div class="alert-icon">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                        </div>
+                                        <div class="alert-content">
+                                            <strong>High CPU Load</strong>
+                                            <span>Database server CPU usage at 95% for 15 minutes</span>
+                                            <small>2 minutes ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="alert-item warning">
+                                        <div class="alert-icon">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="alert-content">
+                                            <strong>API Latency Spike</strong>
+                                            <span>Response time increased to 1200ms</span>
+                                            <small>15 minutes ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="alert-item info">
+                                        <div class="alert-icon">
+                                            <i class="fas fa-info-circle"></i>
+                                        </div>
+                                        <div class="alert-content">
+                                            <strong>Backup Completed</strong>
+                                            <span>Nightly backup completed successfully</span>
+                                            <small>2 hours ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="monitoring-view" class="view">
+                        <div class="monitoring-header">
+                            <h2>Live System Monitoring</h2>
+                            <div class="monitoring-controls">
+                                <div class="time-range">
+                                    <button class="btn btn-sm btn-outline active">Live</button>
+                                    <button class="btn btn-sm btn-outline">1H</button>
+                                    <button class="btn btn-sm btn-outline">6H</button>
+                                    <button class="btn btn-sm btn-outline">24H</button>
+                                </div>
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-chart-line"></i> Advanced Metrics
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="metrics-grid">
+                            <div class="metric-card large">
+                                <div class="card-header">
+                                    <h3>CPU & Memory Usage</h3>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="cpu-memory-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="metric-card">
+                                <div class="card-header">
+                                    <h3>Network Traffic</h3>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="network-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="metric-card">
+                                <div class="card-header">
+                                    <h3>Database Performance</h3>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="database-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="metric-card">
+                                <div class="card-header">
+                                    <h3>API Response Times</h3>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="api-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="live-feeds">
+                            <div class="logs-feed">
+                                <div class="card-header">
+                                    <h3>Real-time Logs</h3>
+                                    <div class="log-controls">
+                                        <select class="log-level">
+                                            <option>All Levels</option>
+                                            <option>Error Only</option>
+                                            <option>Warning & Above</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="logs-container">
+                                    <div class="log-entry error">
+                                        <span class="log-time">14:32:15</span>
+                                        <span class="log-level">ERROR</span>
+                                        <span class="log-message">Database connection timeout - retrying...</span>
+                                    </div>
+                                    <div class="log-entry warning">
+                                        <span class="log-time">14:32:10</span>
+                                        <span class="log-level">WARN</span>
+                                        <span class="log-message">High memory usage detected on web-server-01</span>
+                                    </div>
+                                    <div class="log-entry info">
+                                        <span class="log-time">14:32:05</span>
+                                        <span class="log-level">INFO</span>
+                                        <span class="log-message">User login: alex.chen@swifttrack.com</span>
+                                    </div>
+                                    <div class="log-entry info">
+                                        <span class="log-time">14:32:00</span>
+                                        <span class="log-level">INFO</span>
+                                        <span class="log-message">API request processed: /api/v1/tracking</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="services-status">
+                                <div class="card-header">
+                                    <h3>Services Status</h3>
+                                </div>
+                                <div class="services-grid">
+                                    <div class="service-item online">
+                                        <div class="service-icon">
+                                            <i class="fas fa-globe"></i>
+                                        </div>
+                                        <div class="service-info">
+                                            <strong>Web Application</strong>
+                                            <span>Response: 45ms</span>
+                                        </div>
+                                    </div>
+                                    <div class="service-item online">
+                                        <div class="service-icon">
+                                            <i class="fas fa-database"></i>
+                                        </div>
+                                        <div class="service-info">
+                                            <strong>Main Database</strong>
+                                            <span>Queries: 1,245/min</span>
+                                        </div>
+                                    </div>
+                                    <div class="service-item warning">
+                                        <div class="service-icon">
+                                            <i class="fas fa-code"></i>
+                                        </div>
+                                        <div class="service-info">
+                                            <strong>API Gateway</strong>
+                                            <span>Latency: 320ms</span>
+                                        </div>
+                                    </div>
+                                    <div class="service-item online">
+                                        <div class="service-icon">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                        <div class="service-info">
+                                            <strong>Email Service</strong>
+                                            <span>Queue: 12 emails</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="security-view" class="view">
+                        <div class="security-header">
+                            <h2>Security Center</h2>
+                            <div class="security-controls">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-shield-alt"></i> Run Security Scan
+                                </button>
+                                <button class="btn btn-secondary">
+                                    <i class="fas fa-history"></i> View Audit Trail
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="security-grid">
+                            <div class="threat-card">
+                                <div class="card-header">
+                                    <h3>Threat Detection</h3>
+                                    <span class="card-badge success">Protected</span>
+                                </div>
+                                <div class="threat-metrics">
+                                    <div class="threat-metric">
+                                        <span class="metric-label">Blocked Attacks</span>
+                                        <span class="metric-value">1,248</span>
+                                        <span class="metric-trend up">+12 today</span>
+                                    </div>
+                                    <div class="threat-metric">
+                                        <span class="metric-label">Suspicious Logins</span>
+                                        <span class="metric-value">3</span>
+                                        <span class="metric-trend down">-2 this week</span>
+                                    </div>
+                                    <div class="threat-metric">
+                                        <span class="metric-label">Firewall Rules</span>
+                                        <span class="metric-value">42</span>
+                                        <span class="metric-trend">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="activity-card">
+                                <div class="card-header">
+                                    <h3>Security Events</h3>
+                                </div>
+                                <div class="activity-timeline">
+                                    <div class="activity-item">
+                                        <div class="activity-icon success">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Failed login attempt blocked from IP 192.168.1.100</p>
+                                            <span>10 minutes ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon warning">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Unusual API traffic pattern detected</p>
+                                            <span>2 hours ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon info">
+                                            <i class="fas fa-info-circle"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Security certificate renewed successfully</p>
+                                            <span>6 hours ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-scan">
+                            <div class="card-header">
+                                <h3>Vulnerability Scan Results</h3>
+                                <span class="scan-status success">Last scan: 2 hours ago</span>
+                            </div>
+                            <div class="scan-results">
+                                <div class="vulnerability-item critical">
+                                    <div class="vuln-severity critical">Critical</div>
+                                    <div class="vuln-info">
+                                        <strong>SQL Injection Vulnerability</strong>
+                                        <span>User input validation required in tracking API</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-danger">Fix Now</button>
+                                </div>
+                                <div class="vulnerability-item high">
+                                    <div class="vuln-severity high">High</div>
+                                    <div class="vuln-info">
+                                        <strong>Outdated SSL Certificate</strong>
+                                        <span>Update TLS configuration on web servers</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-warning">Schedule Update</button>
+                                </div>
+                                <div class="vulnerability-item medium">
+                                    <div class="vuln-severity medium">Medium</div>
+                                    <div class="vuln-info">
+                                        <strong>API Rate Limiting</strong>
+                                        <span>Implement rate limiting for public endpoints</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline">Review</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="quick-actions-panel">
+        <button class="quick-action" title="Restart Services">
+            <i class="fas fa-redo"></i>
+        </button>
+        <button class="quick-action" title="System Backup">
+            <i class="fas fa-save"></i>
+        </button>
+        <button class="quick-action" title="Clear Cache">
+            <i class="fas fa-broom"></i>
+        </button>
+        <button class="quick-action" title="Emergency Stop">
+            <i class="fas fa-power-off"></i>
+        </button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="../it/it-management.js"></script>
+</body>
+</html>

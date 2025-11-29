@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - SwiftTrack</title>
+    <link rel="stylesheet" href="../customer/customer.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
+</head>
+<body>
+    <div class="customer-container">
+        <nav class="customer-navbar">
+            <div class="nav-brand">
+                <i class="fas fa-shipping-fast"></i>
+                <span>SwiftTrack</span>
+            </div>
+            <div class="nav-actions">
+                <div class="nav-search">
+                    <input type="text" placeholder="Search packages...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="nav-notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="nav-user">
+                    <img src="../assets/images/user-avatar.png" alt="User" class="user-avatar">
+                    <div class="user-info">
+                        <span class="user-name" id="logged-user-name">Loading...</span>
+                        <span class="user-plan">Premium Member</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="customer-main">
+            <aside class="customer-sidebar">
+                <div class="sidebar-menu">
+                    <div class="menu-section">
+                        <h3>DASHBOARD</h3>
+                        <a href="#" class="menu-item active" data-view="overview">
+                            <i class="fas fa-home"></i>
+                            <span>Overview</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="packages">
+                            <i class="fas fa-box"></i>
+                            <span>My Packages</span>
+                            <span class="menu-badge" id="packages-count">0</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>TRACKING</h3>
+                        <a href="#" class="menu-item" data-view="tracking">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Live Tracking</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="history">
+                            <i class="fas fa-history"></i>
+                            <span>Shipment History</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>MANAGEMENT</h3>
+                        <a href="#" class="menu-item" data-view="new-shipment">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>New Shipment</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="addresses">
+                            <i class="fas fa-address-book"></i>
+                            <span>My Addresses</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>SUPPORT</h3>
+                        <a href="#" class="menu-item" data-view="support">
+                            <i class="fas fa-headset"></i>
+                            <span>Help & Support</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                        <a href="../logout.php" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="customer-content">
+                <div class="content-header">
+                    <h1 id="page-title">Package Overview</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="new-shipment-btn">
+                            <i class="fas fa-plus"></i> New Shipment
+                        </button>
+                        <button class="btn btn-secondary" id="refresh-btn">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="view-container">
+                    <div id="overview-view" class="view active">
+                        <div class="welcome-banner">
+                            <div class="welcome-content">
+                                <h2 id="welcome-message">Welcome back! 👋</h2>
+                                <p id="packages-summary">Loading packages information...</p>
+                            </div>
+                            <div class="welcome-stats">
+                                <div class="welcome-stat">
+                                    <i class="fas fa-box-open"></i>
+                                    <div>
+                                        <span class="stat-number" id="total-shipments">0</span>
+                                        <span class="stat-label">Total Shipments</span>
+                                    </div>
+                                </div>
+                                <div class="welcome-stat">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <span class="stat-number" id="delivered-count">0</span>
+                                        <span class="stat-label">Delivered</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card primary">
+                                <div class="stat-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="in-transit-count">0</h3>
+                                    <p>In Transit</p>
+                                    <span class="stat-trend">Active deliveries</span>
+                                </div>
+                            </div>
+                            <div class="stat-card success">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="delivered-week">0</h3>
+                                    <p>Delivered</p>
+                                    <span class="stat-trend up">This week</span>
+                                </div>
+                            </div>
+                            <div class="stat-card warning">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="pending-count">0</h3>
+                                    <p>Pending</p>
+                                    <span class="stat-trend">Awaiting pickup</span>
+                                </div>
+                            </div>
+                            <div class="stat-card info">
+                                <div class="stat-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="average-rating">0</h3>
+                                    <p>Average Rating</p>
+                                    <span class="stat-trend">Your feedback</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overview-grid">
+                            <div class="tracking-card">
+                                <div class="card-header">
+                                    <h3>Quick Package Tracking</h3>
+                                </div>
+                                <div class="tracking-input-group">
+                                    <input type="text" placeholder="Enter tracking number" id="quick-track-input">
+                                    <button class="btn btn-primary" onclick="trackQuickPackage()">
+                                        <i class="fas fa-search"></i> Track
+                                    </button>
+                                </div>
+                                <div id="quick-track-result" class="tracking-result"></div>
+                            </div>
+
+                            <div class="recent-activity">
+                                <div class="card-header">
+                                    <h3>Recent Activity</h3>
+                                    <a href="#" class="view-all">View All</a>
+                                </div>
+                                <div class="activity-list" id="recent-activity-list">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="packages-grid">
+                            <div class="active-packages">
+                                <div class="card-header">
+                                    <h3>Active Packages</h3>
+                                    <span class="card-badge" id="active-packages-count">0 items</span>
+                                </div>
+                                <div class="packages-list" id="active-packages-list">
+                                </div>
+                            </div>
+
+                            <div class="delivery-map">
+                                <div class="card-header">
+                                    <h3>Delivery Progress</h3>
+                                </div>
+                                <div class="map-container">
+                                    <div id="overview-map"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="packages-view" class="view">
+                        <div class="packages-header">
+                            <h2>My Packages</h2>
+                            <div class="packages-controls">
+                                <div class="filter-tabs">
+                                    <button class="filter-tab active" data-filter="all">All Packages</button>
+                                    <button class="filter-tab" data-filter="in_transit">In Transit</button>
+                                    <button class="filter-tab" data-filter="delivered">Delivered</button>
+                                    <button class="filter-tab" data-filter="pending">Pending</button>
+                                </div>
+                                <div class="search-box">
+                                    <input type="text" placeholder="Search packages..." id="package-search">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="packages-container" id="all-packages-container">
+                        </div>
+                    </div>
+
+                    <div id="tracking-view" class="view">
+                        <div class="tracking-header">
+                            <h2>Live Package Tracking</h2>
+                            <div class="tracking-controls">
+                                <select class="package-select" id="tracking-package-select">
+                                    <option value="">Select a package to track</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tracking-container">
+                            <div class="tracking-sidebar">
+                                <div class="package-info-card">
+                                    <h4>Package Details</h4>
+                                    <div class="info-grid" id="tracking-package-info">
+                                    </div>
+                                </div>
+                                <div class="driver-info">
+                                    <h4>Your Delivery Driver</h4>
+                                    <div id="driver-info-content">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tracking-map">
+                                <div id="live-tracking-map"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="new-shipment-view" class="view">
+                        <div class="shipment-header">
+                            <h2>Create New Shipment</h2>
+                            <div class="shipment-steps">
+                                <div class="step active">1. Details</div>
+                                <div class="step">2. Address</div>
+                                <div class="step">3. Review</div>
+                                <div class="step">4. Confirm</div>
+                            </div>
+                        </div>
+                        <form class="shipment-form" id="new-shipment-form">
+                            <div class="form-section">
+                                <h3>Package Information</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Package Type</label>
+                                        <select name="package_type" required>
+                                            <option value="">Select package type</option>
+                                            <option value="document">Document</option>
+                                            <option value="small">Small Package</option>
+                                            <option value="medium">Medium Package</option>
+                                            <option value="large">Large Package</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Weight (kg)</label>
+                                        <input type="number" name="weight" placeholder="0.0" step="0.1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Dimensions (cm)</label>
+                                        <div class="dimensions-input">
+                                            <input type="number" name="length" placeholder="Length" required>
+                                            <input type="number" name="width" placeholder="Width" required>
+                                            <input type="number" name="height" placeholder="Height" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Package Value ($)</label>
+                                        <input type="number" name="value" placeholder="0.00" step="0.01" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" onclick="customerDashboard.switchView('overview')">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Continue</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="notification-center">
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <span class="notification-count" id="notification-count">0 new</span>
+        </div>
+        <div class="notification-list" id="notification-list">
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="../customer/customer.js"></script>
+</body>
+</html>

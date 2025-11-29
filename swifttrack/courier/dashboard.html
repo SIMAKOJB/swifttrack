@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courier Dashboard - SwiftTrack</title>
+    <link rel="stylesheet" href="../courier/courier.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
+</head>
+<body>
+    <div class="carrier-container">
+        <nav class="carrier-navbar">
+            <div class="nav-brand">
+                <i class="fas fa-truck"></i>
+                <span>Courier Dashboard</span>
+            </div>
+            <div class="nav-actions">
+                <div class="nav-status">
+                    <div class="status-indicator online">
+                        <i class="fas fa-circle"></i>
+                        <span>Online</span>
+                    </div>
+                </div>
+                <div class="nav-notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">5</span>
+                </div>
+                <div class="nav-user">
+                    <img src="../assets/images/courier-avatar.png" alt="Courier" class="user-avatar">
+                    <div class="user-info">
+                        <span class="user-name">Mike Johnson</span>
+                        <span class="user-role">Senior Courier</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="carrier-main">
+            <aside class="carrier-sidebar">
+                <div class="sidebar-menu">
+                    <div class="menu-section">
+                        <h3>DASHBOARD</h3>
+                        <a href="#" class="menu-item active" data-view="overview">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Overview</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="deliveries">
+                            <i class="fas fa-box"></i>
+                            <span>My Deliveries</span>
+                            <span class="menu-badge">12</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>TRACKING</h3>
+                        <a href="#" class="menu-item" data-view="navigation">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Live Navigation</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="routes">
+                            <i class="fas fa-route"></i>
+                            <span>Delivery Routes</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>MANAGEMENT</h3>
+                        <a href="#" class="menu-item" data-view="schedule">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Schedule</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="performance">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Performance</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>TOOLS</h3>
+                        <a href="#" class="menu-item" data-view="scanner">
+                            <i class="fas fa-qrcode"></i>
+                            <span>Package Scanner</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="support">
+                            <i class="fas fa-headset"></i>
+                            <span>Support</span>
+                        </a>
+                        <a href="../logout.php"style="display:flex;padding-left:30px; text-decolation:none; color:black; align-item:center; margin:20px;">
+                            <h2>logout</h2>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="location-sharing">
+                        <div class="location-toggle">
+                            <label>Live Location</label>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="location-toggle" checked>
+                                <span class="toggle-slider"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="carrier-content">
+                <div class="content-header">
+                    <h1 id="page-title">Delivery Overview</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="start-delivery-btn">
+                            <i class="fas fa-play-circle"></i> Start Delivery Run
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="view-container">
+                    <div id="overview-view" class="view active">
+                        <div class="stats-grid">
+                            <div class="stat-card primary">
+                                <div class="stat-icon">
+                                    <i class="fas fa-box-open"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>8</h3>
+                                    <p>Today's Deliveries</p>
+                                    <span class="stat-trend up">+2 from yesterday</span>
+                                </div>
+                            </div>
+                            <div class="stat-card success">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>5</h3>
+                                    <p>Completed</p>
+                                    <span class="stat-trend up">62% success rate</span>
+                                </div>
+                            </div>
+                            <div class="stat-card warning">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>3</h3>
+                                    <p>In Progress</p>
+                                    <span class="stat-trend">On schedule</span>
+                                </div>
+                            </div>
+                            <div class="stat-card danger">
+                                <div class="stat-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>0</h3>
+                                    <p>Issues</p>
+                                    <span class="stat-trend">No delays</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overview-grid">
+                            <div class="map-card">
+                                <div class="card-header">
+                                    <h3>Current Location & Route</h3>
+                                    <div class="map-controls">
+                                        <button class="btn btn-sm btn-outline">
+                                            <i class="fas fa-location-arrow"></i> My Location
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="map-container">
+                                    <div id="overview-map"></div>
+                                </div>
+                            </div>
+
+                            <div class="deliveries-card">
+                                <div class="card-header">
+                                    <h3>Next Deliveries</h3>
+                                    <span class="card-badge">3 stops</span>
+                                </div>
+                                <div class="deliveries-list">
+                                    <div class="delivery-item urgent">
+                                        <div class="delivery-icon">
+                                            <i class="fas fa-exclamation"></i>
+                                        </div>
+                                        <div class="delivery-info">
+                                            <h4>#ST20241215045</h4>
+                                            <p>123 Main Street</p>
+                                            <span class="delivery-time">Due: 2:30 PM</span>
+                                        </div>
+                                        <div class="delivery-actions">
+                                            <button class="btn btn-sm btn-primary">
+                                                Start
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="delivery-item">
+                                        <div class="delivery-icon">
+                                            <i class="fas fa-box"></i>
+                                        </div>
+                                        <div class="delivery-info">
+                                            <h4>#ST20241215046</h4>
+                                            <p>456 Oak Avenue</p>
+                                            <span class="delivery-time">Due: 3:15 PM</span>
+                                        </div>
+                                        <div class="delivery-actions">
+                                            <button class="btn btn-sm btn-outline">
+                                                Navigate
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="delivery-item">
+                                        <div class="delivery-icon">
+                                            <i class="fas fa-box"></i>
+                                        </div>
+                                        <div class="delivery-info">
+                                            <h4>#ST20241215047</h4>
+                                            <p>789 Pine Road</p>
+                                            <span class="delivery-time">Due: 4:00 PM</span>
+                                        </div>
+                                        <div class="delivery-actions">
+                                            <button class="btn btn-sm btn-outline">
+                                                Navigate
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="performance-grid">
+                            <div class="metrics-card">
+                                <div class="card-header">
+                                    <h3>Today's Metrics</h3>
+                                </div>
+                                <div class="metrics-content">
+                                    <div class="metric">
+                                        <span class="metric-label">Distance Traveled</span>
+                                        <span class="metric-value">24.5 km</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">Average Time/Delivery</span>
+                                        <span class="metric-value">18 min</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">Fuel Efficiency</span>
+                                        <span class="metric-value">8.2 km/L</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">Customer Rating</span>
+                                        <span class="metric-value">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                            4.7
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="weather-card">
+                                <div class="card-header">
+                                    <h3>Weather Conditions</h3>
+                                    <i class="fas fa-sun"></i>
+                                </div>
+                                <div class="weather-content">
+                                    <div class="weather-main">
+                                        <span class="temperature">72°F</span>
+                                        <span class="condition">Sunny</span>
+                                    </div>
+                                    <div class="weather-details">
+                                        <div class="weather-detail">
+                                            <i class="fas fa-wind"></i>
+                                            <span>12 mph</span>
+                                        </div>
+                                        <div class="weather-detail">
+                                            <i class="fas fa-tint"></i>
+                                            <span>45%</span>
+                                        </div>
+                                        <div class="weather-detail">
+                                            <i class="fas fa-eye"></i>
+                                            <span>10 mi</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="deliveries-view" class="view">
+                        <div class="deliveries-header">
+                            <h2>My Deliveries</h2>
+                            <div class="deliveries-controls">
+                                <div class="filter-tabs">
+                                    <button class="filter-tab active">All (12)</button>
+                                    <button class="filter-tab">Pending (3)</button>
+                                    <button class="filter-tab">In Progress (5)</button>
+                                    <button class="filter-tab">Completed (4)</button>
+                                </div>
+                                <div class="search-box">
+                                    <input type="text" placeholder="Search deliveries...">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="deliveries-table-container">
+                            <table class="deliveries-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tracking ID</th>
+                                        <th>Customer</th>
+                                        <th>Address</th>
+                                        <th>Status</th>
+                                        <th>Due Time</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="delivery-row urgent">
+                                        <td>
+                                            <div class="tracking-cell">
+                                                <strong>#ST20241215045</strong>
+                                                <span>Express Delivery</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="customer-cell">
+                                                <strong>Sarah Wilson</strong>
+                                                <span>+1 (555) 123-4567</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            123 Main Street, Apt 4B<br>
+                                            New York, NY 10001
+                                        </td>
+                                        <td>
+                                            <span class="status-badge pending">Pending</span>
+                                        </td>
+                                        <td>
+                                            <span class="time-cell urgent">2:30 PM</span>
+                                        </td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn-icon" title="Start Delivery">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                                <button class="btn-icon" title="Navigate">
+                                                    <i class="fas fa-map-marker-alt"></i>
+                                                </button>
+                                                <button class="btn-icon" title="Contact">
+                                                    <i class="fas fa-phone"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="delivery-row">
+                                        <td>
+                                            <div class="tracking-cell">
+                                                <strong>#ST20241215046</strong>
+                                                <span>Standard Delivery</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="customer-cell">
+                                                <strong>Mike Chen</strong>
+                                                <span>+1 (555) 234-5678</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            456 Oak Avenue<br>
+                                            Brooklyn, NY 11201
+                                        </td>
+                                        <td>
+                                            <span class="status-badge in-progress">In Progress</span>
+                                        </td>
+                                        <td>
+                                            <span class="time-cell">3:15 PM</span>
+                                        </td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn-icon" title="Update Status">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn-icon" title="Navigate">
+                                                    <i class="fas fa-map-marker-alt"></i>
+                                                </button>
+                                                <button class="btn-icon" title="Contact">
+                                                    <i class="fas fa-phone"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="navigation-view" class="view">
+                        <div class="navigation-header">
+                            <h2>Live Navigation</h2>
+                            <div class="navigation-controls">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-road"></i> Optimize Route
+                                </button>
+                                <button class="btn btn-secondary">
+                                    <i class="fas fa-volume-up"></i> Voice Guide
+                                </button>
+                            </div>
+                        </div>
+                        <div class="navigation-container">
+                            <div class="navigation-sidebar">
+                                <div class="route-info">
+                                    <h3>Current Route</h3>
+                                    <div class="route-stats">
+                                        <div class="route-stat">
+                                            <i class="fas fa-road"></i>
+                                            <div>
+                                                <span class="stat-value">8.2 km</span>
+                                                <span class="stat-label">Total Distance</span>
+                                            </div>
+                                        </div>
+                                        <div class="route-stat">
+                                            <i class="fas fa-clock"></i>
+                                            <div>
+                                                <span class="stat-value">24 min</span>
+                                                <span class="stat-label">Estimated Time</span>
+                                            </div>
+                                        </div>
+                                        <div class="route-stat">
+                                            <i class="fas fa-box"></i>
+                                            <div>
+                                                <span class="stat-value">3</span>
+                                                <span class="stat-label">Deliveries</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="next-stops">
+                                    <h4>Next Stops</h4>
+                                    <div class="stops-list">
+                                        <div class="stop-item current">
+                                            <div class="stop-marker"></div>
+                                            <div class="stop-info">
+                                                <strong>123 Main Street</strong>
+                                                <span>#ST20241215045</span>
+                                                <span class="stop-distance">0.2 km away</span>
+                                            </div>
+                                        </div>
+                                        <div class="stop-item">
+                                            <div class="stop-marker"></div>
+                                            <div class="stop-info">
+                                                <strong>456 Oak Avenue</strong>
+                                                <span>#ST20241215046</span>
+                                                <span class="stop-distance">3.8 km away</span>
+                                            </div>
+                                        </div>
+                                        <div class="stop-item">
+                                            <div class="stop-marker"></div>
+                                            <div class="stop-info">
+                                                <strong>789 Pine Road</strong>
+                                                <span>#ST20241215047</span>
+                                                <span class="stop-distance">8.2 km away</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="navigation-map">
+                                <div id="navigation-map"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="delivery-modal modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Delivery Status</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="delivery-info">
+                    <h4>#ST20241215045</h4>
+                    <p>Sarah Wilson - 123 Main Street</p>
+                </div>
+                <div class="status-options">
+                    <button class="status-option" data-status="picked">
+                        <i class="fas fa-box"></i>
+                        <span>Picked Up</span>
+                    </button>
+                    <button class="status-option" data-status="transit">
+                        <i class="fas fa-truck"></i>
+                        <span>In Transit</span>
+                    </button>
+                    <button class="status-option" data-status="delivered">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Delivered</span>
+                    </button>
+                    <button class="status-option" data-status="issue">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Report Issue</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="../courier/courier.js"></script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SwiftTrack</title>
+    <link rel="stylesheet" href="../admin/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <style>
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="admin-navbar">
+            <div class="nav-brand">
+                <i class="fas fa-shipping-fast"></i>
+                <span>SwiftTrack Admin</span>
+            </div>
+            <div class="nav-actions">
+                <div class="nav-search">
+                    <input type="text" placeholder="Search anything...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="nav-notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">0</span>
+                </div>
+                <div class="nav-user">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=d946ef&color=fff&size=128" alt="Admin" class="user-avatar">
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                    <div class="user-dropdown">
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                        <a href="#" class="dropdown-item" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="admin-main">
+            <aside class="admin-sidebar">
+                <div class="sidebar-menu">
+                    <div class="menu-section">
+                        <h3>MAIN</h3>
+                        <a href="#" class="menu-item active" data-view="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="tracking">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Live Tracking</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>MANAGEMENT</h3>
+                        <a href="#" class="menu-item" data-view="users">
+                            <i class="fas fa-users"></i>
+                            <span>User Management</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="parcels">
+                            <i class="fas fa-box"></i>
+                            <span>Parcels</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="couriers">
+                            <i class="fas fa-truck"></i>
+                            <span>Couriers</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>ANALYTICS</h3>
+                        <a href="#" class="menu-item" data-view="analytics">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="reports">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Reports</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>SYSTEM</h3>
+                        <a href="#" class="menu-item" data-view="settings">
+                            <i class="fas fa-cogs"></i>
+                            <span>Settings</span>
+                        </a>
+                        <a href="#" class="menu-item" data-view="security">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Security</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="admin-content">
+                <div class="content-header">
+                    <h1 id="page-title">Dashboard Overview</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> New Parcel
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="view-container">
+                    <div id="dashboard-view" class="view active">
+                        <div class="stats-grid">
+                            <div class="stat-card primary">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>0</h3>
+                                    <p>Total Users</p>
+                                    <span class="stat-trend up"><i class="fas fa-arrow-up"></i> +0%</span>
+                                </div>
+                            </div>
+                            <div class="stat-card success">
+                                <div class="stat-icon">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>0</h3>
+                                    <p>Total Parcels</p>
+                                    <span class="stat-trend up"><i class="fas fa-arrow-up"></i> +0%</span>
+                                </div>
+                            </div>
+                            <div class="stat-card warning">
+                                <div class="stat-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>0</h3>
+                                    <p>Active Couriers</p>
+                                    <span class="stat-trend down"><i class="fas fa-arrow-down"></i> 0%</span>
+                                </div>
+                            </div>
+                            <div class="stat-card danger">
+                                <div class="stat-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>0</h3>
+                                    <p>Issues Today</p>
+                                    <span class="stat-trend up"><i class="fas fa-arrow-up"></i> +0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="chart-card">
+                                <div class="card-header">
+                                    <h3>Parcel Status Distribution</h3>
+                                    <select class="chart-filter">
+                                        <option>Last 7 Days</option>
+                                        <option>Last 30 Days</option>
+                                        <option>Last 90 Days</option>
+                                    </select>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="status-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="activity-card">
+                                <div class="card-header">
+                                    <h3>Recent Activity</h3>
+                                </div>
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon success">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>System online and running</p>
+                                            <span>Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tracking-view" class="view">
+                        <div class="tracking-header">
+                            <h2>Live Parcel Tracking</h2>
+                            <div class="tracking-controls">
+                                <select id="courier-filter">
+                                    <option>All Couriers</option>
+                                    <option>Active Only</option>
+                                    <option>With Issues</option>
+                                </select>
+                                <button class="btn btn-primary" id="refresh-tracking">
+                                    <i class="fas fa-sync-alt"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                        <div class="tracking-container">
+                            <div class="tracking-list">
+                                <div class="loading">
+                                    <div class="loading-spinner"></div>
+                                </div>
+                            </div>
+                            <div class="tracking-map">
+                                <div id="live-map"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="users-view" class="view">
+                        <div class="users-header">
+                            <h2>User Management</h2>
+                            <div class="users-controls">
+                                <div class="search-box">
+                                    <input type="text" id="search-users" placeholder="Search users...">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <button class="btn btn-primary" id="add-user-btn">
+                                    <i class="fas fa-user-plus"></i> Add User
+                                </button>
+                            </div>
+                        </div>
+                        <div class="users-table-container">
+                            <table class="users-table">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" class="select-all"></th>
+                                        <th>User</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Join Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="7" class="loading">
+                                            <div class="loading-spinner"></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="parcels-view" class="view">
+                        <div class="empty-state">
+                            <i class="fas fa-box"></i>
+                            <p>Parcel management coming soon</p>
+                        </div>
+                    </div>
+
+                    <div id="couriers-view" class="view">
+                        <div class="empty-state">
+                            <i class="fas fa-truck"></i>
+                            <p>Courier management coming soon</p>
+                        </div>
+                    </div>
+
+                    <div id="analytics-view" class="view">
+                        <div class="empty-state">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Analytics dashboard coming soon</p>
+                        </div>
+                    </div>
+
+                    <div id="reports-view" class="view">
+                        <div class="empty-state">
+                            <i class="fas fa-file-alt"></i>
+                            <p>Reports section coming soon</p>
+                        </div>
+                    </div>
+
+                    <div id="settings-view" class="view">
+                        <div class="empty-state">
+                            <i class="fas fa-cogs"></i>
+                            <p>Settings panel coming soon</p>
+                        </div>
+                    </div>
+
+                    <div id="security-view" class="view">
+                        <div class="empty-state">
+                            <i class="fas fa-shield-alt"></i>
+                            <p>Security dashboard coming soon</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="user-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="user-modal-title">Add New User</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form class="modal-form" id="user-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" name="username" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" placeholder="Enter email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" name="phone" placeholder="Enter phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select name="role" required>
+                            <option value="customer">Customer</option>
+                            <option value="courier">Courier</option>
+                            <option value="management">Manager</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select name="status" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="Enter password (min 6 characters)" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline modal-close">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../admin/admin.js"></script>
+</body>
+</html>
